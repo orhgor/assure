@@ -2841,3 +2841,10 @@ h3[id] {
   margin: 28px 0 0;
   max-width: 68ch;
 }
+
+/* Footer: let the brand column wrap inside its own track (long TR blurb) */
+.footer-grid > * { min-width: 0; }
+.footer-grid > :first-child p { overflow-wrap: break-word; max-width: 34ch; }
+
+/* German: long compound headings wrap instead of clipping on mobile */
+:lang(de) h1, :lang(de) h2 { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
