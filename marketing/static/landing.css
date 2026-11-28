@@ -1122,6 +1122,12 @@ a:hover { color: var(--accent-blue-hover); }
   padding: var(--space-9) 0 var(--space-6);
 }
 
+
+/* Turkish footer: prevent overflow into link column */
+.footer-grid > :first-child {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
 .footer-grid {
   display: grid;
   grid-template-columns: 2fr repeat(3, 1fr);
@@ -1221,16 +1227,34 @@ a:hover { color: var(--accent-blue-hover); }
 .footer-back-top:hover { color: white; }
 
 @media (min-width: 1025px) {
-  .footer-grid { grid-template-columns: 2fr repeat(3, 1fr); }
+  
+/* Turkish footer: prevent overflow into link column */
+.footer-grid > :first-child {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.footer-grid { grid-template-columns: 2fr repeat(3, 1fr); }
 }
 
 @media (max-width: 1024px) {
-  .footer-grid { grid-template-columns: 1fr 1fr; }
+  
+/* Turkish footer: prevent overflow into link column */
+.footer-grid > :first-child {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: span 2; }
 }
 
 @media (max-width: 640px) {
-  .footer-grid { grid-template-columns: 1fr; }
+  
+/* Turkish footer: prevent overflow into link column */
+.footer-grid > :first-child {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.footer-grid { grid-template-columns: 1fr; }
   .footer-brand { grid-column: span 1; }
   .footer-bottom { flex-direction: column; gap: var(--space-2); text-align: center; }
 }
@@ -2478,7 +2502,13 @@ button.btn-primary:hover {
 }
 
 @media (min-width: 1025px) {
-  .footer-grid {
+  
+/* Turkish footer: prevent overflow into link column */
+.footer-grid > :first-child {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.footer-grid {
     grid-template-columns: minmax(240px, 1.5fr) repeat(3, minmax(140px, 1fr));
     column-gap: clamp(28px, 3.5vw, 56px);
     align-items: start;
@@ -2840,4 +2870,10 @@ h3[id] {
 .trust-dlp {
   margin: 28px 0 0;
   max-width: 68ch;
+}
+
+/* German mobile H1: allow wrapping at narrow viewports */
+h1[lang="de"], h1:lang(de) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
 }
