@@ -640,6 +640,7 @@
   "meta.use_case_procurement.title": "Comprobaciones de documentos de compra | AssureProof",
   "meta.use_cases_index.description": "Dónde los equipos comprueban borradores contra archivos de origen: siniestros, expedientes de solicitantes y conciliación de bonus.",
   "meta.use_cases_index.title": "Casos de uso | AssureProof",
+  "meta.og.image_alt": "AssureProof: una factura de 142.500 EUR frente a un tope contractual de 120.000 EUR, con la diferencia de 22.500 EUR marcada.",
   "mode.label.example": "Ejemplo",
   "mode.label.how": "Cómo funciona",
   "mode.open.title": "Abierto a internet",

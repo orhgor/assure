@@ -107,17 +107,36 @@ def _og_png_dimensions(path: Path) -> tuple[int, int]:
 
 def test_og_image_is_1200x630_everywhere():
     """The OG image must exist and be exactly 1200x630 — source and dist copy."""
-    src = ROOT / "marketing" / "static" / "og-image.png"
-    assert src.is_file(), "og-image.png is missing from marketing/static"
-    width, height = _og_png_dimensions(src)
+    # Check legacy image still exists
+    src_legacy = ROOT / "marketing" / "static" / "og-image.png"
+    assert src_legacy.is_file(), "og-image.png is missing from marketing/static"
+    width, height = _og_png_dimensions(src_legacy)
     assert (width, height) == (1200, 630), (
         f"og-image.png is {width}x{height}; link previews need exactly 1200x630"
     )
-    dist_img = DIST / "static" / "og-image.png"
-    if dist_img.is_file():  # dist is present when the suite runs after a build
-        assert dist_img.read_bytes() == src.read_bytes(), (
+    dist_legacy = DIST / "static" / "og-image.png"
+    if dist_legacy.is_file():
+        assert dist_legacy.read_bytes() == src_legacy.read_bytes(), (
             "dist/static/og-image.png differs from marketing/static/og-image.png"
         )
+
+    # Check 8 new locale-specific images
+    LOCALES = ("en", "es", "zh", "fr", "de", "ja", "tr", "ar")
+    for locale in LOCALES:
+        src = ROOT / "marketing" / "static" / "og" / f"og-{locale}-v2.png"
+        assert src.is_file(), f"og-{locale}-v2.png is missing from marketing/static/og"
+        width, height = _og_png_dimensions(src)
+        assert (width, height) == (1200, 630), (
+            f"og-{locale}-v2.png is {width}x{height}; link previews need exactly 1200x630"
+        )
+        assert src.stat().st_size < 300_000, (
+            f"og-{locale}-v2.png is {src.stat().st_size} bytes; must be under 300 KB"
+        )
+        dist_img = DIST / "static" / "og" / f"og-{locale}-v2.png"
+        if dist_img.is_file():
+            assert dist_img.read_bytes() == src.read_bytes(), (
+                f"dist/static/og/og-{locale}-v2.png differs from marketing/static/og/og-{locale}-v2.png"
+            )
 
 
 _LDJSON_RE = re.compile(
@@ -181,7 +200,7 @@ def test_home_copy_matches_the_code():
                   "Illustrative example, simulated data, not a customer result",
                   "For finance, claims, procurement and public sector teams"):
         assert token in t, token
-    assert '<meta property="og:image" content="https://assureproof.com/static/og-image.png">' in html
+    assert '<meta property="og:image" content="https://assureproof.com/static/og/og-en-v2.png">' in html
 
 
 def test_four_steps_in_order_on_core_pages():
@@ -286,3 +305,38 @@ def test_home_icons_are_inline_svg():
         i = html.find(f'class="{cls}"')
         assert i != -1, cls
         assert "<svg" in html[i:i + 300], cls
+
+
+def test_locale_og_images_and_meta_tags():
+    """Each locale home page and one non-home page must have its locale-specific OG image and meta tags."""
+    LOCALES = ("en", "es", "zh", "fr", "de", "ja", "tr", "ar")
+    LOCALE_TO_OG = {
+        "en": "en_US",
+        "es": "es_ES",
+        "zh": "zh_CN",
+        "fr": "fr_FR",
+        "de": "de_DE",
+        "ja": "ja_JP",
+        "tr": "tr_TR",
+        "ar": "ar_AE",
+    }
+    for locale in LOCALES:
+        # Home page
+        home_rel = "index.html" if locale == "en" else f"{locale}/index.html"
+        html, _ = _dist_text(home_rel)
+        expected_og_image = f'https://assureproof.com/static/og/og-{locale}-v2.png'
+        assert f'<meta property="og:image" content="{expected_og_image}">' in html, f"{home_rel}: missing og:image"
+        assert '<meta property="og:image:alt" content="' in html, f"{home_rel}: missing og:image:alt"
+        assert '<meta property="og:image:type" content="image/png">' in html, f"{home_rel}: missing og:image:type"
+        assert '<meta property="og:site_name" content="AssureProof">' in html, f"{home_rel}: missing og:site_name"
+        assert f'<meta name="twitter:image" content="{expected_og_image}">' in html, f"{home_rel}: missing twitter:image"
+        assert f'<meta property="og:locale" content="{LOCALE_TO_OG[locale]}">' in html, f"{home_rel}: missing og:locale"
+        # Non-home page (faq)
+        faq_rel = "faq/index.html" if locale == "en" else f"{locale}/faq/index.html"
+        html, _ = _dist_text(faq_rel)
+        assert f'<meta property="og:image" content="{expected_og_image}">' in html, f"{faq_rel}: missing og:image"
+        assert '<meta property="og:image:alt" content="' in html, f"{faq_rel}: missing og:image:alt"
+        assert '<meta property="og:image:type" content="image/png">' in html, f"{faq_rel}: missing og:image:type"
+        assert '<meta property="og:site_name" content="AssureProof">' in html, f"{faq_rel}: missing og:site_name"
+        assert f'<meta name="twitter:image" content="{expected_og_image}">' in html, f"{faq_rel}: missing twitter:image"
+        assert f'<meta property="og:locale" content="{LOCALE_TO_OG[locale]}">' in html, f"{faq_rel}: missing og:locale"

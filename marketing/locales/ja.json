@@ -640,6 +640,7 @@
   "meta.use_case_procurement.title": "購買書類の照合 | AssureProof",
   "meta.use_cases_index.description": "チームがドラフトを元のファイルと照合する場面：保険金請求、行政の申請ファイル、ボーナス突合。",
   "meta.use_cases_index.title": "ユースケース | AssureProof",
+  "meta.og.image_alt": "AssureProof: 142,500 EUR の請求書が 120,000 EUR の契約上限に対して、22,500 EUR の差額がマークされています。",
   "mode.label.example": "例",
   "mode.label.how": "仕組み",
   "mode.open.title": "インターネットに開いた",
