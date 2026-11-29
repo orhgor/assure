@@ -33,65 +33,6 @@
 
 
     <!-- ==========================================================================
-         PLATFORM — capabilities already documented on architecture, trust, FAQ
-         ========================================================================== -->
-    <section id="platform" class="section platform-section" aria-labelledby="platform-title">
-        <div class="container">
-            <h2 class="section-title" id="platform-title" data-i18n="platform.title">{{ strings.get('platform.title', 'Platform') }}</h2>
-            <div class="platform-grid">
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/></svg></div>
-                    <h3 data-i18n="platform.read.title">{{ strings.get('platform.read.title', 'Read every page') }}</h3>
-                    <p class="platform-module" data-i18n="arch.glos.parsure.t">{{ strings.get('arch.glos.parsure.t', 'ParSure') }}</p>
-                    <p data-i18n="platform.read.desc">{{ strings.get('platform.read.desc', 'PDFs, scans and images, each field pinned to its source page.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M8 21H3v-5"/><path d="M21 3 14 10"/><path d="M3 21l7-7"/></svg></div>
-                    <h3 data-i18n="platform.cross.title">{{ strings.get('platform.cross.title', 'Cross-check in code') }}</h3>
-                    <p class="platform-module" data-i18n="arch.glos.crosssure.t">{{ strings.get('arch.glos.crosssure.t', 'CrossSure') }}</p>
-                    <p data-i18n="platform.cross.desc">{{ strings.get('platform.cross.desc', 'Spreadsheets are compared in code, without a model. Packets are compared across documents.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h10"/><path d="m16 15 2 2 4-4"/></svg></div>
-                    <h3 data-i18n="platform.logic.title">{{ strings.get('platform.logic.title', 'Formal logic check') }}</h3>
-                    <p data-i18n="platform.logic.desc">{{ strings.get('platform.logic.desc', 'Figures and rules tested for whether they can all be true at the same time.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></div>
-                    <h3 data-i18n="platform.draft.title">{{ strings.get('platform.draft.title', 'Cited drafts') }}</h3>
-                    <p class="platform-module" data-i18n="arch.glos.draftsure.t">{{ strings.get('arch.glos.draftsure.t', 'DraftSure') }}</p>
-                    <p data-i18n="platform.draft.desc">{{ strings.get('platform.draft.desc', 'A draft with a citation for every claim, checked against the source page.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></div>
-                    <h3 data-i18n="platform.review.title">{{ strings.get('platform.review.title', 'Second adversarial review') }}</h3>
-                    <p data-i18n="platform.review.desc">{{ strings.get('platform.review.desc', 'A separate pass lists weak claims. It does not block a decision.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/></svg></div>
-                    <h3 data-i18n="platform.decide.title">{{ strings.get('platform.decide.title', 'A person decides') }}</h3>
-                    <p data-i18n="platform.decide.desc">{{ strings.get('platform.decide.desc', 'Accept, correct or dispute each flag. Every decision is logged with who and when.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg></div>
-                    <h3 data-i18n="platform.export.title">{{ strings.get('platform.export.title', 'Signed export') }}</h3>
-                    <p data-i18n="platform.export.desc">{{ strings.get('platform.export.desc', 'Fields as CSV or signed JSON. Drafts as JSON or PDF.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg></div>
-                    <h3 data-i18n="platform.where.title">{{ strings.get('platform.where.title', 'Your environment') }}</h3>
-                    <p data-i18n="platform.where.desc">{{ strings.get('platform.where.desc', 'Your AWS account, on-premises or a private GPU, including air-gapped networks. You choose where the models run.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <div class="what-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg></div>
-                    <h3 data-i18n="platform.keys.title">{{ strings.get('platform.keys.title', 'Your keys') }}</h3>
-                    <p data-i18n="platform.keys.desc">{{ strings.get('platform.keys.desc', 'Encrypted in transit and at rest, with your own keys. Documents are not used to train models.') }}</p>
-                </article>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
          EXAMPLE CARD — What a check looks like
          ========================================================================== -->
     <section id="example" class="section">
@@ -152,149 +93,137 @@
          WHY NOT AN LLM SECTION
          ========================================================================== -->
     <section id="how-it-differs" class="section differs-section" aria-labelledby="differs-title">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title" id="differs-title" data-i18n="differs.title">{{ strings.get('differs.title', 'What sets AssureProof apart from other document and AI tools?') }}</h2>
-            </div>
-            <div class="differs-grid">
-                <article class="differs-card">
-                    <h3 data-i18n="differs.extract.name">{{ strings.get('differs.extract.name', 'Document reading tools (OCR)') }}</h3>
-                    <p data-i18n="differs.extract.line">{{ strings.get('differs.extract.line', 'Read amounts, dates and fields from invoices and push them into your systems. They don\'t tell you whether a figure contradicts the contract.') }}</p>
-                </article>
-                <article class="differs-card">
-                    <h3 data-i18n="differs.rag.name">{{ strings.get('differs.rag.name', 'AI assistants (like ChatGPT or Copilot)') }}</h3>
-                    <p data-i18n="differs.rag.line">{{ strings.get('differs.rag.line', 'Answer the questions you ask about your documents. They don\'t find a contradiction you didn\'t ask about.') }}</p>
-                </article>
-                <article class="differs-card differs-card--assure">
-                    <h3 data-i18n="differs.assure.name">{{ strings.get('differs.assure.name', 'AssureProof') }}</h3>
-                    <p data-i18n="differs.assure.line">{{ strings.get('differs.assure.line', 'Compares all your files against each other and shows every contradiction with both source pages. No questions needed.') }}</p>
-                </article>
-            </div>
-        </div>
-    </section>
+       <div class="container">
+           <div class="section-header">
+               <h2 class="section-title" id="differs-title" data-i18n="differs.title">{{ strings.get('differs.title', 'What sets AssureProof apart from other document and AI tools?') }}</h2>
+           </div>
+           
+
+           <div class="value-chain">
+               <p class="value-chain-group-label">AssureProof</p>
+               <div class="value-chain-steps">
+                   <div class="value-chain-step value-chain-step--optional">
+                       <span class="value-chain-name" data-i18n="differs.chain.1">{{ strings.get('differs.chain.1', 'Read') }}</span>
+                       <span class="value-chain-note">
+                           <span data-i18n="differs.chain.1.note">{{ strings.get('differs.chain.1.note', 'Your IDP / OCR, or') }}</span>
+                           <span class="platform-module" data-i18n="arch.glos.parsure.t">{{ strings.get('arch.glos.parsure.t', 'ParSure') }}</span>
+                       </span>
+                   </div>
+                   <span class="value-chain-arrow" aria-hidden="true"></span>
+                   <div class="value-chain-step">
+                       <span class="value-chain-name" data-i18n="differs.chain.2">{{ strings.get('differs.chain.2', 'Cross-check across files') }}</span>
+                   </div>
+                   <span class="value-chain-arrow" aria-hidden="true"></span>
+                   <div class="value-chain-step">
+                       <span class="value-chain-name" data-i18n="differs.chain.3">{{ strings.get('differs.chain.3', 'Logic check') }}</span>
+                   </div>
+                   <span class="value-chain-arrow" aria-hidden="true"></span>
+                   <div class="value-chain-step">
+                       <span class="value-chain-name" data-i18n="differs.chain.4">{{ strings.get('differs.chain.4', 'A person decides') }}</span>
+                   </div>
+                   <span class="value-chain-arrow" aria-hidden="true"></span>
+                   <div class="value-chain-step">
+                       <span class="value-chain-name" data-i18n="differs.chain.5">{{ strings.get('differs.chain.5', 'Signed export') }}</span>
+                   </div>
+               </div>
+               <p class="value-chain-line" data-i18n="differs.chain.line">{{ strings.get('differs.chain.line', 'Already extracting data? AssureProof checks whether it adds up. Not yet? ParSure reads it first.') }}</p>
+           </div>
+
+           <div class="differs-grid">
+               <article class="differs-card">
+                   <h3 data-i18n="differs.extract.name">{{ strings.get('differs.extract.name', 'Document reading tools (OCR)') }}</h3>
+                   <p data-i18n="differs.extract.line">{{ strings.get('differs.extract.line', "Read amounts, dates and fields from invoices and push them into your systems. They don't tell you whether a figure contradicts the contract.") }}</p>
+               </article>
+               <article class="differs-card">
+                   <h3 data-i18n="differs.rag.name">{{ strings.get('differs.rag.name', 'AI assistants (like ChatGPT or Copilot)') }}</h3>
+                   <p data-i18n="differs.rag.line">{{ strings.get('differs.rag.line', "Answer the questions you ask about your documents. They don't find a contradiction you didn't ask about.") }}</p>
+               </article>
+               <article class="differs-card differs-card--assure">
+                   <h3 data-i18n="differs.assure.name">{{ strings.get('differs.assure.name', 'AssureProof') }}</h3>
+                   <p data-i18n="differs.assure.line">{{ strings.get('differs.assure.line', 'Compares all your files against each other in code, not by asking a model, and shows every contradiction with both source pages open. No questions needed.') }}</p>
+               </article>
+           </div>
+       </div>
+   </section>
+
 
     <!-- ==========================================================================
-         USE CASES
+         USE CASES — only Insurance and Government
          ========================================================================== -->
     <section id="use-cases" class="use-cases-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-eyebrow" data-i18n="use-cases.eyebrow">{{ strings.get('use-cases.eyebrow', 'Built for High-Stakes Workflows') }}</span>
-                <h2 class="section-title" data-i18n="use-cases.title">{{ strings.get('use-cases.title', 'Where a single missed number creates legal or financial exposure.') }}</h2>
-                <p class="section-sub" data-i18n="use-cases.sub">{{ strings.get('use-cases.sub', 'AssureProof cross-checks complex multi-document packets to flag discrepancies before funds or approvals go out the door.') }}</p>
-            </div>
+       <div class="container">
+           <div class="section-header">
+               <span class="section-eyebrow" data-i18n="use-cases.eyebrow">{{ strings.get('use-cases.eyebrow', 'Built for High-Stakes Workflows') }}</span>
+               <h2 class="section-title" data-i18n="use-cases.title">{{ strings.get('use-cases.title', 'Where a single missed number creates legal or financial exposure.') }}</h2>
+               <p class="section-sub" data-i18n="use-cases.sub">{{ strings.get('use-cases.sub', 'AssureProof cross-checks complex multi-document packets to flag discrepancies before funds or approvals go out the door.') }}</p>
+           </div>
 
-            <div class="use-cases-grid">
-                <!-- Card 1: Government -->
-                <div class="use-case-card">
-                    <div class="use-case-icon use-case-icon--gov" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M12 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg></div>
-                    <h3 data-i18n="use-cases.gov.title">{{ strings.get('use-cases.gov.title', 'Government Document Checks') }}</h3>
-                    <p data-i18n="use-cases.gov.desc">{{ strings.get('use-cases.gov.desc', 'Verify procurement bids and regulatory packets before sign-off.') }}</p>
+           <div class="use-cases-grid">
+               <!-- Card 1: Insurance Claims -->
+               <div class="use-case-card">
+                   <div class="use-case-icon use-case-icon--ins" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
+                   <h3 data-i18n="use-cases.insurance.title">{{ strings.get('use-cases.insurance.title', 'Insurance Claims Review') }}</h3>
+                   <p data-i18n="use-cases.insurance.desc">{{ strings.get('use-cases.insurance.desc', 'Audit complex claims against policy limits, endorsements, and medical bills.') }}</p>
 
-                    <div class="use-case-conflict">
-                        <div class="conflict-row"><span data-i18n="use-cases.gov.conflict.label">{{ strings.get('use-cases.gov.conflict.label', 'Live Conflict Example') }}</span><span class="conflict-badge" data-i18n="use-cases.gov.conflict.badge">{{ strings.get('use-cases.gov.conflict.badge', '+9.5% Over Cap') }}</span></div>
-                        <div><span data-i18n="use-cases.gov.conflict.source-a.label">{{ strings.get('use-cases.gov.conflict.source-a.label', 'Source A (RFP Schedule B, p. 4):') }}</span><span data-i18n="use-cases.gov.conflict.source-a">{{ strings.get('use-cases.gov.conflict.source-a', 'Max Subcontractor Cap: 15%') }}</span></div>
-                        <div><span data-i18n="use-cases.gov.conflict.source-b.label">{{ strings.get('use-cases.gov.conflict.source-b.label', 'Source B (Vendor Proposal, p. 19):') }}</span><span data-i18n="use-cases.gov.conflict.source-b">{{ strings.get('use-cases.gov.conflict.source-b', 'Subcontractor Allocation: 24.5% ($367,500)') }}</span></div>
-                        <div class="conflict-result"><strong data-i18n="use-cases.gov.conflict.result.label">{{ strings.get('use-cases.gov.conflict.result.label', 'Result:') }}</strong><span data-i18n="use-cases.gov.conflict.result">{{ strings.get('use-cases.gov.conflict.result', 'Export Locked — Exceeds statutory threshold by 9.5%.') }}</span></div>
-                    </div>
-                    <a href="{{ locale_path }}contact-us/" class="btn-primary use-case-cta" data-i18n="use-cases.gov.cta">{{ strings.get('use-cases.gov.cta', 'Test a procurement or compliance packet') }}</a>
-                </div>
+                   <div class="use-case-conflict">
+                       <div class="conflict-row"><span data-i18n="use-cases.insurance.conflict.label">{{ strings.get('use-cases.insurance.conflict.label', 'Live Conflict Example') }}</span><span class="conflict-badge" data-i18n="use-cases.insurance.conflict.badge">{{ strings.get('use-cases.insurance.conflict.badge', '+$18,400 Over') }}</span></div>
+                       <div><span data-i18n="use-cases.insurance.conflict.source-a.label">{{ strings.get('use-cases.insurance.conflict.source-a.label', 'Source A (Policy #409-B, Endorsement 3):') }}</span><span data-i18n="use-cases.insurance.conflict.source-a">{{ strings.get('use-cases.insurance.conflict.source-a', 'Water Damage Sub-Limit: $50,000') }}</span></div>
+                       <div><span data-i18n="use-cases.insurance.conflict.source-b.label">{{ strings.get('use-cases.insurance.conflict.source-b.label', 'Source B (Adjuster Summary, p. 6):') }}</span><span data-i18n="use-cases.insurance.conflict.source-b">{{ strings.get('use-cases.insurance.conflict.source-b', 'Approved Remediation Payout: $68,400') }}</span></div>
+                       <div class="conflict-result"><strong data-i18n="use-cases.insurance.conflict.result.label">{{ strings.get('use-cases.insurance.conflict.result.label', 'Result:') }}</strong><span data-i18n="use-cases.insurance.conflict.result">{{ strings.get('use-cases.insurance.conflict.result', 'Export Locked — Exceeds endorsement cap by $18,400.') }}</span></div>
+                   </div>
+                   <a href="{{ locale_path }}contact-us/" class="btn-primary use-case-cta" data-i18n="use-cases.insurance.cta">{{ strings.get('use-cases.insurance.cta', 'Test a claims file') }}</a>
+               </div>
 
-                <!-- Card 2: Insurance Claims -->
-                <div class="use-case-card">
-                    <div class="use-case-icon use-case-icon--ins" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg></div>
-                    <h3 data-i18n="use-cases.insurance.title">{{ strings.get('use-cases.insurance.title', 'Insurance Claims Review') }}</h3>
-                    <p data-i18n="use-cases.insurance.desc">{{ strings.get('use-cases.insurance.desc', 'Audit complex claims against policy limits, endorsements, and medical bills.') }}</p>
+               <!-- Card 2: Government -->
+               <div class="use-case-card">
+                   <div class="use-case-icon use-case-icon--gov" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="16" height="20" x="4" y="2" rx="2" ry="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M12 6h.01"/><path d="M16 6h.01"/><path d="M8 10h.01"/><path d="M12 10h.01"/><path d="M16 10h.01"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/></svg></div>
+                   <h3 data-i18n="use-cases.gov.title">{{ strings.get('use-cases.gov.title', 'Government and procurement checks') }}</h3>
+                   <p data-i18n="use-cases.gov.desc">{{ strings.get('use-cases.gov.desc', 'Verify procurement bids and regulatory packets before sign-off.') }}</p>
 
-                    <div class="use-case-conflict">
-                        <div class="conflict-row"><span data-i18n="use-cases.insurance.conflict.label">{{ strings.get('use-cases.insurance.conflict.label', 'Live Conflict Example') }}</span><span class="conflict-badge" data-i18n="use-cases.insurance.conflict.badge">{{ strings.get('use-cases.insurance.conflict.badge', '+$18,400 Over') }}</span></div>
-                        <div><span data-i18n="use-cases.insurance.conflict.source-a.label">{{ strings.get('use-cases.insurance.conflict.source-a.label', 'Source A (Policy #409-B, Endorsement 3):') }}</span><span data-i18n="use-cases.insurance.conflict.source-a">{{ strings.get('use-cases.insurance.conflict.source-a', 'Water Damage Sub-Limit: $50,000') }}</span></div>
-                        <div><span data-i18n="use-cases.insurance.conflict.source-b.label">{{ strings.get('use-cases.insurance.conflict.source-b.label', 'Source B (Adjuster Summary, p. 6):') }}</span><span data-i18n="use-cases.insurance.conflict.source-b">{{ strings.get('use-cases.insurance.conflict.source-b', 'Approved Remediation Payout: $68,400') }}</span></div>
-                        <div class="conflict-result"><strong data-i18n="use-cases.insurance.conflict.result.label">{{ strings.get('use-cases.insurance.conflict.result.label', 'Result:') }}</strong><span data-i18n="use-cases.insurance.conflict.result">{{ strings.get('use-cases.insurance.conflict.result', 'Export Locked — Exceeds endorsement cap by $18,400.') }}</span></div>
-                    </div>
-                    <a href="{{ locale_path }}contact-us/" class="btn-primary use-case-cta" data-i18n="use-cases.insurance.cta">{{ strings.get('use-cases.insurance.cta', 'Test a claims file') }}</a>
-                </div>
+                   <div class="use-case-conflict">
+                       <div class="conflict-row"><span data-i18n="use-cases.gov.conflict.label">{{ strings.get('use-cases.gov.conflict.label', 'Live Conflict Example') }}</span><span class="conflict-badge" data-i18n="use-cases.gov.conflict.badge">{{ strings.get('use-cases.gov.conflict.badge', '+9.5% Over Cap') }}</span></div>
+                       <div><span data-i18n="use-cases.gov.conflict.source-a.label">{{ strings.get('use-cases.gov.conflict.source-a.label', 'Source A (RFP Schedule B, p. 4):') }}</span><span data-i18n="use-cases.gov.conflict.source-a">{{ strings.get('use-cases.gov.conflict.source-a', 'Max Subcontractor Cap: 15%') }}</span></div>
+                       <div><span data-i18n="use-cases.gov.conflict.source-b.label">{{ strings.get('use-cases.gov.conflict.source-b.label', 'Source B (Vendor Proposal, p. 19):') }}</span><span data-i18n="use-cases.gov.conflict.source-b">{{ strings.get('use-cases.gov.conflict.source-b', 'Subcontractor Allocation: 24.5% ($367,500)') }}</span></div>
+                       <div class="conflict-result"><strong data-i18n="use-cases.gov.conflict.result.label">{{ strings.get('use-cases.gov.conflict.result.label', 'Result:') }}</strong><span data-i18n="use-cases.gov.conflict.result">{{ strings.get('use-cases.gov.conflict.result', 'Export Locked — Exceeds statutory threshold by 9.5%.') }}</span></div>
+                   </div>
+                   <a href="{{ locale_path }}contact-us/" class="btn-primary use-case-cta" data-i18n="use-cases.gov.cta">{{ strings.get('use-cases.gov.cta', 'Test a procurement or compliance packet') }}</a>
+               </div>
+           </div>
 
-                <!-- Card 3: Bonus Reconciliation -->
-                <div class="use-case-card">
-                    <div class="use-case-icon use-case-icon--bonus" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
-                    <h3 data-i18n="use-cases.fuel.title">{{ strings.get('use-cases.fuel.title', 'Bonus & Commission Reconciliation') }}</h3>
+           <p class="use-cases-all-link"><a href="{{ locale_path }}use-cases/" data-i18n="home.usecases.all">{{ strings.get('home.usecases.all', 'See all use cases →') }}</a></p>
+       </div>
+   </section>
 
-                    <div class="use-case-conflict">
-                        <div class="conflict-row"><span data-i18n="use-cases.fuel.conflict.label">{{ strings.get('use-cases.fuel.conflict.label', 'Live Conflict Example') }}</span><span class="conflict-badge" data-i18n="use-cases.fuel.conflict.badge">{{ strings.get('use-cases.fuel.conflict.badge', '+$31,200 Over') }}</span></div>
-                        <div><span data-i18n="use-cases.fuel.conflict.source-a.label">{{ strings.get('use-cases.fuel.conflict.source-a.label', 'Source A (FY26 Comp Plan, Sec. 3.1):') }}</span><span data-i18n="use-cases.fuel.conflict.source-a">{{ strings.get('use-cases.fuel.conflict.source-a', 'Accelerator Rate (100%+ Quota): 1.5x') }}</span></div>
-                        <div><span data-i18n="use-cases.fuel.conflict.source-b.label">{{ strings.get('use-cases.fuel.conflict.source-b.label', 'Source B (Q4 Payroll Sheet, Row 42):') }}</span><span data-i18n="use-cases.fuel.conflict.source-b">{{ strings.get('use-cases.fuel.conflict.source-b', 'Applied Multiplier: 2.0x (+$31,200)') }}</span></div>
-                        <div class="conflict-result"><strong data-i18n="use-cases.fuel.conflict.result.label">{{ strings.get('use-cases.fuel.conflict.result.label', 'Result:') }}</strong><span data-i18n="use-cases.fuel.conflict.result">{{ strings.get('use-cases.fuel.conflict.result', 'Export Locked — Multiplier conflicts with signed plan terms.') }}</span></div>
-                    </div>
-                    <a href="{{ locale_path }}contact-us/" class="btn-primary use-case-cta" data-i18n="use-cases.fuel.cta">{{ strings.get('use-cases.fuel.cta', 'Test a compensation batch') }}</a>
-                </div>
-            </div>
-        </div>
-    </section>
+
     <!-- ==========================================================================
-         SECURITY & DEPLOYMENT
+         SECURITY / DEPLOYMENT — compact block with four facts
          ========================================================================== -->
     <section id="security" class="security-section">
-        <div class="container">
-            <div class="section-header">
-                <h2 class="section-title" data-i18n="home.security.title">{{ strings.get('home.security.title', 'You choose where your documents and models run.') }}</h2>
-                <p class="section-sub" data-i18n="sovereign.body">{{ strings.get('sovereign.body', 'Runs in your own AWS account, on-premises, or private GPU environment. You choose where the models run. When the model is local, documents stay inside that boundary.') }}</p>
-            </div>
+       <div class="container">
+           <div class="section-header">
+               <h2 class="section-title" data-i18n="home.security.title">{{ strings.get('home.security.title', 'You choose where your documents and models run.') }}</h2>
+           </div>
 
-            <div class="security-pillars">
-                <div class="security-pillar">
-                    <div class="pillar-icon">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>
-                    </div>
-                    <h3 data-i18n="security.pillar1.title">{{ strings.get('security.pillar1.title', 'Your cloud or air-gapped') }}</h3>
-                    <p data-i18n="security.pillar1.desc">{{ strings.get('security.pillar1.desc', 'Deploy in your AWS VPC, on a private GPU cluster, or on-premises data center. When running local models, zero bytes ever leave your network boundary.') }}</p>
-                </div>
+           <ul class="security-facts">
+               <li data-i18n="home.security.fact1">{{ strings.get('home.security.fact1', 'Runs in your own environment — your cloud account, a private GPU, or on-premises, including air-gapped networks. Documents do not leave your network unless you connect an external endpoint yourself.') }}</li>
+               <li data-i18n="home.security.fact2">{{ strings.get('home.security.fact2', 'You can use your own keys. Data is encrypted in transit and at rest.') }}</li>
+               <li data-i18n="home.security.fact3">{{ strings.get('home.security.fact3', 'We do not train models on your data.') }}</li>
+               <li data-i18n="home.security.fact4">{{ strings.get('home.security.fact4', 'A person decides before anything is exported.') }}</li>
+           </ul>
 
-                <div class="security-pillar">
-                    <div class="pillar-icon">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/></svg>
-                    </div>
-                    <h3 data-i18n="security.pillar2.title">{{ strings.get('security.pillar2.title', 'Your keys (BYOK)') }}</h3>
-                    <p data-i18n="security.pillar2.desc">{{ strings.get('security.pillar2.desc', 'Bring your own encryption keys. Data encrypted in transit with TLS 1.3 and at rest with AES-256.') }}</p>
-                </div>
+           <p class="security-trust-link"><a href="{{ locale_path }}trust/" data-i18n="home.trust.link">{{ strings.get('home.trust.link', 'Security and data') }}</a> <span aria-hidden="true">→</span></p>
+       </div>
+   </section>
 
-                <div class="security-pillar">
-                    <div class="pillar-icon">
-                        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
-                    </div>
-                    <h3 data-i18n="security.pillar3.title">{{ strings.get('security.pillar3.title', 'No training on your data') }}</h3>
-                    <p data-i18n="security.pillar3.desc">{{ strings.get('security.pillar3.desc', 'Your documents are never logged, pooled, or used to train external foundation models.') }}</p>
-                </div>
-
-                <div class="security-pillar">
-                    <div class="pillar-icon">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M9 12h6"/><path d="M9 16h4"/></svg>
-                    </div>
-                    <h3 data-i18n="security.pillar4.title">{{ strings.get('security.pillar4.title', 'Every decision logged') }}</h3>
-                    <p data-i18n="security.pillar4.desc">{{ strings.get('security.pillar4.desc', 'Every accept, correction, dispute and override is logged with who, when and why.') }}</p>
-                </div>
-            </div>
-
-            <div class="security-cta-row">
-                <a href="{{ locale_path }}trust/" class="btn-ghost" data-i18n="home.trust.link">{{ strings.get('home.trust.link', 'Security and data') }}</a> <span aria-hidden="true">→</span>
-                <a href="{{ locale_path }}contact-us/" class="btn-primary" data-i18n="home.security.cta">{{ strings.get('home.security.cta', 'Talk to us about your security review') }}</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         FAQ
-         ========================================================================== -->
-    {% include 'includes/faq.html' %}
 
     <!-- ==========================================================================
          BOTTOM FINAL CTA
          ========================================================================== -->
     <section class="closing-section">
-        <div class="container center">
-            <h2 class="section-title" data-i18n-html="home.start.title">{{ strings.get('home.start.title', "Bring a real packet.<br>See what doesn't match.") | safe }}</h2>
-            <a href="{{ locale_path }}poc/" class="btn-primary" data-i18n="landing.pilot.cta_primary">{{ strings.get('landing.pilot.cta_primary', 'Try it on your own files') }}</a>
-        </div>
-    </section>
+       <div class="container center">
+           <h2 class="section-title" data-i18n-html="home.start.title">{{ strings.get('home.start.title', "Bring a real packet.<br>See what doesn't match.") | safe }}</h2>
+           <a href="{{ locale_path }}poc/" class="btn-primary" data-i18n="landing.pilot.cta_primary">{{ strings.get('landing.pilot.cta_primary', 'Try it on your own files') }}</a>
+       </div>
+   </section>
 </main>
 {% endblock %}

@@ -426,34 +426,7 @@ def _render_page(app, page: dict, locale: str) -> str:
                         ],
                     }
                 )
-                faq_entities = [
-                    {
-                        "@type": "Question",
-                        "name": full.get(f"faq.q{i}", ""),
-                        "acceptedAnswer": {
-                            "@type": "Answer",
-                            "text": full.get(f"faq.a{i}", ""),
-                        },
-                    }
-                    for i in range(1, 7)
-                ]
-                dlp_question, dlp_answer = _dlp_faq(full, locale)
-                if dlp_question and dlp_answer:
-                    faq_entities.append(
-                        {
-                            "@type": "Question",
-                            "name": dlp_question,
-                            "acceptedAnswer": {"@type": "Answer", "text": dlp_answer},
-                        }
-                    )
-                json_ld.append(
-                    {
-                        "@context": "https://schema.org",
-                        "@type": "FAQPage",
-                        "inLanguage": locale,
-                        "mainEntity": faq_entities,
-                    }
-                )
+                # Home FAQ section removed 29 Nov; do not emit FAQPage schema without visible Q&A.
             else:
                 home_name = full.get("meta.home.name", "Home")
                 json_ld.append(

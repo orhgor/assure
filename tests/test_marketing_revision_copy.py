@@ -265,28 +265,24 @@ def test_locale_poc_pages_have_full_head():
         assert f'<html lang="{locale}"' in html, locale
 def test_home_order_and_faq_schema():
     html, t = _dist_text("index.html")
+    # Home FAQ block (and its FAQPage schema) was removed on 29 Nov.
     order = ["Do the figures across your files contradict each other? Check.",
              "How it works", "Read and cross-check", "Check and draft",
-             "Platform", "What a check looks like",
+             "What a check looks like",
              "What sets AssureProof apart from other document and AI tools?",
              "Catch the mismatch before the money or the approval goes out.",
-             "You choose where your documents and models run.", "Questions",
+             "You choose where your documents and models run.",
              "Bring a real packet. See what doesn't match.", "Request a proof of concept"]
     at = 0
     for token in order:
         nxt = t.find(token, at)
         assert nxt >= at, token
         at = nxt
-    blocks = [json.loads(unescape(b)) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)]
-    faq = [b for b in blocks if b.get("@type") == "FAQPage"]
-    assert len(faq) == 1 and len(faq[0]["mainEntity"]) == 7
-    for q in faq[0]["mainEntity"]:
-        assert q["name"] in t and q["acceptedAnswer"]["text"] in t, q["name"]
 def test_home_icons_are_inline_svg():
     from pathlib import Path
     html = Path("dist/index.html").read_text()
     assert "data-icon=" not in html
-    for cls in ("delta-icon", "use-case-icon use-case-icon--gov", "use-case-icon use-case-icon--ins", "use-case-icon use-case-icon--bonus"):
+    for cls in ("delta-icon", "use-case-icon use-case-icon--gov", "use-case-icon use-case-icon--ins"):
         i = html.find(f'class="{cls}"')
         assert i != -1, cls
         assert "<svg" in html[i:i + 300], cls
