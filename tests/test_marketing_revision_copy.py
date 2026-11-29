@@ -177,7 +177,7 @@ def _dist_text(rel: str) -> tuple[str, str]:
 
 def test_home_copy_matches_the_code():
     html, t = _dist_text("index.html")
-    for token in ("Check whether figures across your files can all be true.", "See a sample check", "Request a proof of concept", "What sets AssureProof apart from other document and AI tools?",
+    for token in ("Do the figures across your files contradict each other? Check.", "See a sample check", "Request a proof of concept", "What sets AssureProof apart from other document and AI tools?",
                   "Illustrative example, simulated data, not a customer result",
                   "For finance, claims, procurement and public sector teams"):
         assert token in t, token
@@ -265,7 +265,7 @@ def test_locale_poc_pages_have_full_head():
         assert f'<html lang="{locale}"' in html, locale
 def test_home_order_and_faq_schema():
     html, t = _dist_text("index.html")
-    order = ["Check whether figures across your files can all be true.",
+    order = ["Do the figures across your files contradict each other? Check.",
              "How it works", "Read and cross-check", "Check and draft",
              "What it does", "Read", "Cross-check", "Check", "Draft",
              "Platform", "What a check looks like",
