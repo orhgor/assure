@@ -899,6 +899,8 @@ a:hover { color: var(--accent-blue-hover); }
   font-weight: 600;
   margin-bottom: var(--space-2);
   color: var(--text);
+  min-height: 3lh;
+  overflow-wrap: anywhere;
 }
 
 .use-case-card > p {
@@ -907,6 +909,7 @@ a:hover { color: var(--accent-blue-hover); }
   color: var(--text-secondary);
   margin-bottom: var(--space-4);
   flex: 1;
+  min-height: 4lh;
 }
 
 .use-case-conflict {
@@ -918,7 +921,9 @@ a:hover { color: var(--accent-blue-hover); }
 .conflict-row {
   display: flex;
   justify-content: space-between;
-  align-items: center;
+  align-items: flex-start;
+  gap: 8px;
+  flex-wrap: wrap;
   margin-bottom: var(--space-3);
 }
 
@@ -939,7 +944,7 @@ a:hover { color: var(--accent-blue-hover); }
 .use-case-conflict > div > span:first-child {
   font-weight: 600;
   color: var(--text-secondary);
-  margin-right: var(--space-2);
+  margin-inline-end: var(--space-2);
 }
 
 .conflict-result {
@@ -950,7 +955,10 @@ a:hover { color: var(--accent-blue-hover); }
   border-top: 1px solid var(--border);
 }
 
-.conflict-result strong { color: var(--text); }
+.conflict-result strong {
+  color: var(--text);
+  margin-inline-end: 0.35em;
+}
 
 .use-case-cta {
   margin-top: var(--space-4);
@@ -959,6 +967,7 @@ a:hover { color: var(--accent-blue-hover); }
   font-size: 0.875rem;
   line-height: 1.25;
   padding: 12px 14px;
+  min-height: 2.5lh;
 }
 
 /* Use case icon tone variants */
@@ -1279,6 +1288,7 @@ a:hover { color: var(--accent-blue-hover); }
   font-weight: 600;
   margin-bottom: var(--space-2);
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .flow-step p {
@@ -1337,14 +1347,14 @@ a:hover { color: var(--accent-blue-hover); }
   font-size: 1rem;
   line-height: 1.6;
   color: var(--text-secondary);
-  padding-left: var(--space-5);
+  padding-inline-start: var(--space-5);
   position: relative;
 }
 
 .security-facts li::before {
   content: "";
   position: absolute;
-  left: 0;
+  inset-inline-start: 0;
   top: 0.6em;
   width: 6px;
   height: 6px;
@@ -1412,6 +1422,7 @@ a:hover { color: var(--accent-blue-hover); }
   font-weight: 600;
   margin-bottom: var(--space-2);
   color: var(--text);
+  overflow-wrap: anywhere;
 }
 
 .differs-card p {
@@ -1419,6 +1430,7 @@ a:hover { color: var(--accent-blue-hover); }
   line-height: 1.6;
   color: var(--text-secondary);
   flex: 1;
+  overflow-wrap: anywhere;
 }
 
 .differs-card--assure {
@@ -2285,7 +2297,7 @@ a:hover { color: var(--accent-blue-hover); }
 
 @media (min-width: 801px) {
   #use-cases .use-cases-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -2301,6 +2313,7 @@ a:hover { color: var(--accent-blue-hover); }
 .conflict-row {
   flex-wrap: wrap;
   gap: 8px;
+  align-items: flex-start;
 }
 
 .use-case-cta {
@@ -2309,7 +2322,7 @@ a:hover { color: var(--accent-blue-hover); }
   white-space: normal;
 }
 
-.use-case-conflict { margin-top: 24px; }
+.use-case-conflict { margin-top: auto; }
 
 .use-case-cta,
 .use-case-actions {

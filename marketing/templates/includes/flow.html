@@ -47,7 +47,9 @@
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0"/><path d="m16 11 2 2 4-4"/></svg>
                 </div>
                 {% endif %}
-                <h3 data-i18n="flow.4.name">{{ strings.get('flow.4.name', 'A person decides') }}</h3>
+                <div class="flow-step-head">
+                    <h3 data-i18n="flow.4.name">{{ strings.get('flow.4.name', 'A person decides') }}</h3>
+                </div>
                 <p data-i18n="flow.4.text">{{ strings.get('flow.4.text', 'The reviewer accepts, corrects or disputes each flag. Every decision is logged with who and when.') }}</p>
             </li>
         </ol>
