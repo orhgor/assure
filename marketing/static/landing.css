@@ -2313,6 +2313,24 @@ a.btn-text:hover {
   color: var(--text-secondary);
 }
 
+/* Hero CTA supporting line */
+.hero-cta-support {
+  margin-top: var(--space-4);
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 640px) {
+  .hero-cta-support {
+    font-size: 0.8125rem;
+  }
+}
+
+
 .hero-section .hero-eyebrow {
   display: block;
   width: max-content;

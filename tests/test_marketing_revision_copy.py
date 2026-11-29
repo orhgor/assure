@@ -177,7 +177,7 @@ def _dist_text(rel: str) -> tuple[str, str]:
 
 def test_home_copy_matches_the_code():
     html, t = _dist_text("index.html")
-    for token in ("Catch the figure that doesn't match before you pay or approve.", "See a sample check", "Try it on your own files →", "What sets AssureProof apart from other document and AI tools?",
+    for token in ("Check whether figures across the file set can all be true at the same time.", "See a sample check", "Request a proof of concept", "What sets AssureProof apart from other document and AI tools?",
                   "Illustrative example, simulated data, not a customer result",
                   "For finance, claims, procurement and public sector teams"):
         assert token in t, token
@@ -214,7 +214,7 @@ def test_hero_ctas_point_to_evidence_and_poc():
     assert 'href="/poc/" class="btn-primary"' in html
     assert 'href="/evidence/" class="hero-sample-link"' in html
     assert "See a sample check" in visible
-    assert "Try it on your own files" in visible
+    assert "Request a proof of concept" in visible
     assert "See the proof" not in visible
     assert 'href="/#how" class="btn-text"' not in html
     assert 'href="/#how" class="btn-primary"' not in html
@@ -265,14 +265,14 @@ def test_locale_poc_pages_have_full_head():
         assert f'<html lang="{locale}"' in html, locale
 def test_home_order_and_faq_schema():
     html, t = _dist_text("index.html")
-    order = ["Catch the figure that doesn't match before you pay or approve.",
+    order = ["Check whether figures across the file set can all be true at the same time.",
              "How it works", "Read and cross-check", "Check and draft",
              "What it does", "Read", "Cross-check", "Check", "Draft",
              "Platform", "What a check looks like",
              "What sets AssureProof apart from other document and AI tools?",
              "Catch the mismatch before the money or the approval goes out.",
              "You choose where your documents and models run.", "Questions",
-             "Bring a real packet. See what doesn't match.", "Try it on your own files"]
+             "Bring a real packet. See what doesn't match.", "Request a proof of concept"]
     at = 0
     for token in order:
         nxt = t.find(token, at)
