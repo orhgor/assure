@@ -640,6 +640,7 @@
   "meta.use_case_procurement.title": "Prüfung von Einkaufsdokumenten | AssureProof",
   "meta.use_cases_index.description": "Wo Teams Entwürfe gegen Quelldateien prüfen: Versicherungsschäden, Antragsakten der Verwaltung und Bonusabgleich.",
   "meta.use_cases_index.title": "Anwendungsfälle | AssureProof",
+  "meta.og.image_alt": "AssureProof: eine 142.500 EUR Rechnung gegenüber einer Vertragshöchstgrenze von 120.000 EUR, mit der 22.500 EUR Differenz markiert.",
   "mode.label.example": "Beispiel",
   "mode.label.how": "So funktioniert es",
   "mode.open.title": "Internet offen",

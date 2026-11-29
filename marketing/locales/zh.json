@@ -640,6 +640,7 @@
   "meta.use_case_procurement.title": "采购文件核对 | AssureProof",
   "meta.use_cases_index.description": "团队将草稿与源文件核对的场景：保险理赔、政府申请文件和奖金核对。",
   "meta.use_cases_index.title": "用例 | AssureProof",
+  "meta.og.image_alt": "AssureProof: 142,500 EUR 发票对比 120,000 EUR 合同上限，标注了 22,500 EUR 差额。",
   "mode.label.example": "例子",
   "mode.label.how": "怎么工作",
   "mode.open.title": "对互联网开放",

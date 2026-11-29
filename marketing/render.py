@@ -192,7 +192,12 @@ LOCALE_TO_OG = {
     "ar": "ar_AE",
 }
 
-OG_IMAGE = "https://assureproof.com/static/og-image.png"
+def og_image_for_locale(locale: str) -> str:
+    """Return the locale-specific OG image URL."""
+    return f"https://assureproof.com/static/og/og-{locale}-v2.png"
+
+
+OG_IMAGE = "https://assureproof.com/static/og-image.png"  # legacy fallback
 
 
 # ar is published with en, es, zh, fr, de, ja, and tr.
@@ -528,6 +533,8 @@ def _render_page(app, page: dict, locale: str) -> str:
                     )
 
             dlp_question, dlp_answer = _dlp_faq(full, locale)
+            og_image = og_image_for_locale(locale)
+            og_image_alt = full.get("meta.og.image_alt", "")
             ctx: dict = {
                 "locale": locale,
                 "dlp_faq_q": dlp_question,
@@ -541,7 +548,8 @@ def _render_page(app, page: dict, locale: str) -> str:
                 "page_url": page_url,
                 "en_url": en_url,
                 "og_locale": og_locale,
-                "og_image": OG_IMAGE,
+                "og_image": og_image,
+                "og_image_alt": og_image_alt,
                 "json_ld": json_ld,
                 "locale_path": path,
             }

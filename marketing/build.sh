@@ -27,6 +27,8 @@ rsync -a \
   --include 'favicon.ico' \
   --include 'assure-logo.png' \
   --include 'og-image.png' \
+  --include 'og/' \
+  --include 'og/*' \
   --include 'aws-startups.svg' \
   --include 's3-icon.svg' \
   --include 'onprem-icon.svg' \
