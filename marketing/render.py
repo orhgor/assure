@@ -136,6 +136,12 @@ PAGES: list[dict] = [
         "suffix": "poc/",
     },
     {
+        "template": "faq.html",
+        "output": "faq/index.html",
+        "kind": "landing",
+        "suffix": "faq/",
+    },
+    {
         "template": "404.html",
         "output": "404.html",
         "kind": "landing",
@@ -170,6 +176,7 @@ TEMPLATE_TO_META = {
     "evidence.html": "evidence",
     "solutions.html": "solutions",
     "poc.html": "poc",
+    "faq.html": "faq",
     "use_case_finance.html": "use_case_finance",
     "use_case_procurement.html": "use_case_procurement",
 }
@@ -459,6 +466,66 @@ def _render_page(app, page: dict, locale: str) -> str:
                         ],
                     }
                 )
+
+            # FAQPage schema for pages with visible Q&A
+            if page["template"] == "faq.html":
+                main_entity = []
+                for n in range(1, 12):
+                    q = full.get(f"faq.{n}.q", "")
+                    a = full.get(f"faq.{n}.a", "")
+                    if q and a:
+                        main_entity.append(
+                            {
+                                "@type": "Question",
+                                "name": q,
+                                "acceptedAnswer": {"@type": "Answer", "text": a},
+                            }
+                        )
+                if main_entity:
+                    json_ld.append(
+                        {
+                            "@context": "https://schema.org",
+                            "@type": "FAQPage",
+                            "inLanguage": locale,
+                            "mainEntity": main_entity,
+                        }
+                    )
+            elif page["template"] in (
+                "use_case_government.html",
+                "use_case_insurance.html",
+                "use_case_finance.html",
+                "use_case_procurement.html",
+                "use_case_fuel.html",
+            ):
+                uc_key_map = {
+                    "use_case_government.html": "gov",
+                    "use_case_insurance.html": "ins",
+                    "use_case_finance.html": "fin",
+                    "use_case_procurement.html": "proc",
+                    "use_case_fuel.html": "fuel",
+                }
+                uc_key = uc_key_map[page["template"]]
+                main_entity = []
+                for n in range(1, 4):
+                    q = full.get(f"uc.{uc_key}.faq.{n}.q", "")
+                    a = full.get(f"uc.{uc_key}.faq.{n}.a", "")
+                    if q and a:
+                        main_entity.append(
+                            {
+                                "@type": "Question",
+                                "name": q,
+                                "acceptedAnswer": {"@type": "Answer", "text": a},
+                            }
+                        )
+                if main_entity:
+                    json_ld.append(
+                        {
+                            "@context": "https://schema.org",
+                            "@type": "FAQPage",
+                            "inLanguage": locale,
+                            "mainEntity": main_entity,
+                        }
+                    )
 
             dlp_question, dlp_answer = _dlp_faq(full, locale)
             ctx: dict = {

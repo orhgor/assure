@@ -1,18 +1,21 @@
 # AssureProof
 
-AssureProof reads your PDFs and scans. You ask for a draft; AssureProof writes it, checks the draft against what it read from your files, and shows the figures and statements that don't match what the files say. A person reviews and decides.
+AssureProof checks whether figures and claims across a set of files can all be true at the same time, and keeps every figure tied to its source page. It is a verification layer: it can sit on top of an IDP or OCR tool you already use, or ParSure can read the pages if you do not have one. It is not a claim that every IDP feature is replaced, and a consistency check is not a claim of absolute truth against the outside world.
 
-Extraction tools read data out of a file. RAG tools answer questions and cite sources. AssureProof writes a draft and shows where that draft conflicts with the source files.
+You already extract the data? AssureProof checks whether it adds up. You don't have an IDP or OCR tool? ParSure can read the PDFs, scans and images too. A person reviews each flag and decides.
+
+Extraction tools (IDP / OCR) read data out of a file. RAG tools and AI assistants answer questions and cite sources. AssureProof cross-checks files against each other, checks arithmetic and date relations with a formal logic engine (Z3), writes a draft, and shows where the draft or the figures conflict with the source files.
 
 ## How it works
-- ParSure reads PDFs, including scans, and PNG, JPEG, TIFF and BMP images (up to 25 MB and 200 pages per file by default). Each extracted field keeps its page. Handwritten and illegible values are flagged; illegible values are not guessed.
+- ParSure reads PDFs, including scans, and PNG, JPEG, TIFF and BMP images (up to 25 MB and 200 pages per file by default). Each extracted field keeps its page. Handwritten and illegible values are flagged; illegible values are not guessed. You can also start from data your existing IDP or OCR tool already extracted.
+- CrossSure compares spreadsheets and documents against each other in code and checks whether the figures can all be true at the same time. Spreadsheets (XLSX, XLSM, XLS, CSV, TXT) are read in code, without a model.
 - DraftSure writes the draft when you ask for one. Each draft claim must cite a source, page and field, or a quote from the page; a citation that does not resolve fails the claim.
-- A formal logic check decides whether a set of figures can all be true at the same time. It checks the arithmetic and date relations between the draft's figures and the values read from your files, and reports pass, fail, skipped, timeout or error. A skipped or errored check is never reported as a pass. Spreadsheets (XLSX, XLSM, XLS, CSV, TXT) are read in code, without a model.
+- A formal logic check (Z3) decides whether a set of figures can all be true at the same time. It checks the arithmetic and date relations between the draft's figures and the values read from your files, and reports pass, fail, skipped, timeout or error. A skipped or errored check is never reported as a pass.
 - A second adversarial review is a language-model pass that lists weak claims. Whether it runs on every draft or only when a reviewer requests it is configured per customer deployment.
-- A person accepts, corrects or disputes each flagged field. Each action is logged with who, when, old and new value and reason.
+- A person accepts, corrects or disputes each flagged field. Each action is logged with who, when, old and new value and reason. Field exports in JSON can be signed so they can be verified.
 
 ## Deployment
-Runs in your own AWS account or on your own servers; model calls go to your Amazon Bedrock account (or a self-hosted model on a GPU). Data is encrypted in transit and at rest. We do not use your documents to train models.
+Runs on-premises on your own servers (including air-gapped networks), in your own data center, or in your own cloud account, including your own AWS account; model calls go to your Amazon Bedrock account or a self-hosted model on a GPU. Data is encrypted in transit and at rest. We do not use your documents to train models.
 
 ## Key pages
 

@@ -133,6 +133,7 @@ pages = (
     ("About", "/about/"),
     ("Evidence and method", "/evidence/"),
     ("Trust center", "/trust/"),
+    ("Questions", "/faq/"),
     ("Pricing", "/pricing/"),
     ("Proof of concept", "/poc/"),
     ("Contact", "/contact-us/"),
