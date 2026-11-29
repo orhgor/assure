@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block nav_current %}
+    {% set nav_current = 'faq' %}
+{% endblock %}
+
+{% block content %}
+<main id="main-content">
+  <section class="page-hero">
+    <div class="container">
+      <h1 data-i18n="faq.title">{{ strings.get('faq.title', 'Questions') }}</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-i18n="faq.1.q">{{ strings.get('faq.1.q', 'What is AssureProof?') }}</summary>
+          <p data-i18n="faq.1.a">{{ strings.get('faq.1.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.2.q">{{ strings.get('faq.2.q', 'What sets AssureProof apart from other document and AI tools?') }}</summary>
+          <p data-i18n="faq.2.a">{{ strings.get('faq.2.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.3.q">{{ strings.get('faq.3.q', 'What is Z3?') }}</summary>
+          <p data-i18n="faq.3.a">{{ strings.get('faq.3.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.4.q">{{ strings.get('faq.4.q', 'What does "deterministic" mean here?') }}</summary>
+          <p data-i18n="faq.4.a">{{ strings.get('faq.4.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.5.q">{{ strings.get('faq.5.q', 'Does AssureProof check every statement in the draft?') }}</summary>
+          <p data-i18n="faq.5.a">{{ strings.get('faq.5.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.6.q">{{ strings.get('faq.6.q', 'What is Red-Hat review?') }}</summary>
+          <p data-i18n="faq.6.a">{{ strings.get('faq.6.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.7.q">{{ strings.get('faq.7.q', 'Does a contradiction block export?') }}</summary>
+          <p data-i18n="faq.7.a">{{ strings.get('faq.7.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.8.q">{{ strings.get('faq.8.q', 'What files can AssureProof read?') }}</summary>
+          <p data-i18n="faq.8.a">{{ strings.get('faq.8.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.9.q">{{ strings.get('faq.9.q', 'Where does AssureProof run?') }}</summary>
+          <p data-i18n="faq.9.a">{{ strings.get('faq.9.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.10.q">{{ strings.get('faq.10.q', 'Can I try it on my own files?') }}</summary>
+          <p data-i18n="faq.10.a">{{ strings.get('faq.10.a', '') }}</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="faq.11.q">{{ strings.get('faq.11.q', 'Can I use AssureProof with the IDP or OCR I already have?') }}</summary>
+          <p data-i18n="faq.11.a">{{ strings.get('faq.11.a', 'Yes. If you already extract data with an IDP or OCR tool, AssureProof checks whether the figures add up across your files. If you do not have one, ParSure can read the PDFs, scans and images too. A person still reviews each flag and decides.') }}</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+{% endblock %}
