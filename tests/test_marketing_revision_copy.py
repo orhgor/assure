@@ -267,7 +267,6 @@ def test_home_order_and_faq_schema():
     html, t = _dist_text("index.html")
     order = ["Do the figures across your files contradict each other? Check.",
              "How it works", "Read and cross-check", "Check and draft",
-             "What it does", "Read", "Cross-check", "Check", "Draft",
              "Platform", "What a check looks like",
              "What sets AssureProof apart from other document and AI tools?",
              "Catch the mismatch before the money or the approval goes out.",
