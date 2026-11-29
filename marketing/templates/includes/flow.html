@@ -11,7 +11,10 @@
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V7Z"/><path d="M14 2v4a2 2 0 002 2h4"/></svg>
                 </div>
                 {% endif %}
-                <h3 data-i18n="flow.1.name">{{ strings.get('flow.1.name', 'Upload the document package') }}</h3>
+                <div class="flow-step-head">
+                    <h3 data-i18n="flow.1.name">{{ strings.get('flow.1.name', 'Upload the document package') }}</h3>
+                    {% if not flow_compact %}<span class="platform-module" data-i18n="arch.glos.parsure.t">{{ strings.get('arch.glos.parsure.t', 'ParSure') }}</span>{% endif %}
+                </div>
                 <p data-i18n="flow.1.text">{{ strings.get('flow.1.text', 'PDFs, scans and images up to 25 MB and 200 pages. Spreadsheets are read in code, without a model.') }}</p>
             </li>
             <li class="flow-step" data-step="02">
@@ -20,7 +23,10 @@
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
                 </div>
                 {% endif %}
-                <h3 data-i18n="flow.2.name">{{ strings.get('flow.2.name', 'Read and draft') }}</h3>
+                <div class="flow-step-head">
+                    <h3 data-i18n="flow.2.name">{{ strings.get('flow.2.name', 'Read and cross-check') }}</h3>
+                    {% if not flow_compact %}<span class="platform-module" data-i18n="arch.glos.crosssure.t">{{ strings.get('arch.glos.crosssure.t', 'CrossSure') }}</span>{% endif %}
+                </div>
                 <p data-i18n="flow.2.text">{{ strings.get('flow.2.text', 'Figures across the file set are checked for whether they can all be true at the same time. Every field is pinned to its source page. Spreadsheets and document packages are compared against each other.') }}</p>
             </li>
             <li class="flow-step" data-step="03">
@@ -29,8 +35,11 @@
                     <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3 2 21h20L12 3Z"/><path d="M12 10v4"/><path d="M12 17.5v.01"/></svg>
                 </div>
                 {% endif %}
-                <h3 data-i18n="flow.3.name">{{ strings.get('flow.3.name', 'Check and cross-check') }}</h3>
-                <p data-i18n="flow.3.text">{{ strings.get('flow.3.text', 'Every figure and date is tested against your files. Each citation is verified against its source page. A second review lists weak claims.') }}</p>
+                <div class="flow-step-head">
+                    <h3 data-i18n="flow.3.name">{{ strings.get('flow.3.name', 'Check and draft') }}</h3>
+                    {% if not flow_compact %}<span class="platform-module" data-i18n="arch.glos.draftsure.t">{{ strings.get('arch.glos.draftsure.t', 'DraftSure') }}</span>{% endif %}
+                </div>
+                <p data-i18n="flow.3.text">{{ strings.get('flow.3.text', 'Every figure and date is tested against your files. Each citation is verified against its source page. The draft is written with a citation for every claim. A second review lists weak claims.') }}</p>
             </li>
             <li class="flow-step" data-step="04">
                 {% if flow_compact %}<span class="flow-num" aria-hidden="true">4</span>{% else %}
