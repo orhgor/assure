@@ -26,6 +26,7 @@ rsync -a \
   --include 'favicon.svg' \
   --include 'favicon.ico' \
   --include 'assure-logo.png' \
+  --include 'assureproof-lockup.svg' \
   --include 'og-image.png' \
   --include 'og/' \
   --include 'og/*' \
