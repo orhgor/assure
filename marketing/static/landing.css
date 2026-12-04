@@ -1147,7 +1147,7 @@ a:hover { color: var(--accent-blue-hover); }
   margin-bottom: var(--space-4);
 }
 
-.footer-logo-img { width: 32px; height: 32px; }
+.footer-logo-img { width: auto; height: 32px; display: block; }
 
 .footer-logo {
   font-weight: 700;
