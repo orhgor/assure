@@ -1,5 +1,5 @@
 """Cache-bust query strings for the marketing site. Own copy, independent
 of the workbench values. Change these, not scattered HTML literals."""
 
-LANDING_CSS = "174"
+LANDING_CSS = "176"
 LANDING_JS = "56"
