@@ -791,7 +791,7 @@
   "solutions.cards.1.finding": "Fatura toplamı 142.500 EUR. Sözleşme tavanı 120.000 EUR. Her iki kaynak sayfa açık kalır.",
   "solutions.cards.1.name": "Fatura ve sözleşme",
   "solutions.cards.2.finding": "Bir hasar dosyası poliçeye ve destekleyici faturalara karşı kontrol edilir. Faturalanan tutar poliçe şartlarıyla karşılaştırılır ve çıkarılan her tutar kaynak sayfasını korur.",
-  "solutions.cards.2.name": "Hasar incelemesi",
+  "solutions.cards.2.name": "Hasar dosyaları",
   "solutions.cards.3.finding": "Paketteki her sertifika ve form kaynağına karşı kontrol edilir. Formdaki sertifika numarası sertifikayla uyuşmadığı için uyuşmazlık işaretlenir.",
   "solutions.cards.3.name": "Uyumluluk dosyası",
   "solutions.cards.4.finding": "Rapor satış kayıtlarına karşı kontrol edilir. Rapordaki hacim satış kayıtlarından farklıdır; bu yüzden rakam, rapor çıkmadan önce işaretlenir.",
