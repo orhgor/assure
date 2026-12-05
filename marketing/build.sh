@@ -23,6 +23,7 @@ rsync -a \
   --include 'landing-i18n.js' \
   --include 'site-init.js' \
   --include 'gtag-init.js' \
+  --include 'gtm-init.js' \
   --include 'favicon.svg' \
   --include 'favicon.ico' \
   --include 'assure-logo.png' \

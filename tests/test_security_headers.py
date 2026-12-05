@@ -39,6 +39,7 @@ def test_worker_sets_the_full_security_header_contract():
         '"style-src \'self\' \'unsafe-inline\'"',
         '"font-src \'self\'"',
         '"connect-src \'self\'',
+        '"frame-src https://www.googletagmanager.com"',
         '"frame-ancestors \'none\'"',
         '"base-uri \'self\'"',
         '"form-action \'self\'"',

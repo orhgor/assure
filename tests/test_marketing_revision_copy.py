@@ -274,7 +274,10 @@ def test_poc_page_has_no_dates_or_slots():
     for bad in ("Dec 10", "Dec 20", "slot", "5-day", "zero IT setup", "free", "Me + Title", "Trust & Privacy FAQ"):
         assert bad not in t, bad
     assert "<form" in html and "/contact-submit" in html
-    assert "<iframe" not in html.lower(), "no third-party form iframes"
+    iframes = re.findall(r"<iframe\b[^>]*>", html, flags=re.I)
+    assert len(iframes) == 1, iframes
+    assert "https://www.googletagmanager.com/ns.html?id=GTM-MFG9R9SV" in iframes[0]
+    assert "form" not in iframes[0].lower(), "no third-party form iframes"
 
 
 def test_locale_poc_pages_have_full_head():

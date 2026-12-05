@@ -2,4 +2,4 @@
 of the workbench values. Change these, not scattered HTML literals."""
 
 LANDING_CSS = "174"
-LANDING_JS = "55"
+LANDING_JS = "56"
