@@ -765,7 +765,7 @@
   "sec.link": "Güvenlik ve veri",
   "sec.poc.body": "Her POC izole, tek kiracılı bir ortamda çalışır. Belgeleriniz saklanmaz; yapay zeka modellerini eğitmek veya fine-tune etmek için kullanılmaz (model eğitimi yoktur) ve inceleme bitince kararlaştırılan süre sonunda silinir.",
   "sec.poc.title": "POC çalışmaları",
-  "sec.sub": "AssureProof nerede çalışır, ne saklar ve kim görebilir. Dört bölüm, ince yazı yok.",
+  "sec.sub": "AssureProof nerede çalışır, ne saklar ve kim görebilir. Dört bölüm, gizli madde yok.",
   "sec.title": "Güvenlik ve veri",
   "security.cta": "Güvenlik incelemeniz için bizimle konuşun",
   "security.diagram.app": "AssureProof: ParSure, DraftSure, CrossSure ve inceleme ekranı",
