@@ -45,6 +45,7 @@ const CSP = [
   "font-src 'self'",
   "img-src 'self' data: https:",
   "connect-src 'self' https://api.resend.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://cloudflareinsights.com",
+  "frame-src https://www.googletagmanager.com",
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

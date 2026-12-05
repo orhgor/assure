@@ -375,3 +375,45 @@ def test_design_tokens_enforced():
 
     # Font-size floors
     assert "max(1rem, 14px)" in css_content or "max(0.875rem, 12px)" in css_content, "Font-size floors not found"
+
+
+def test_gtm_is_added_alongside_direct_gtag():
+    """GA4 stays on the direct gtag snippet; GTM-MFG9R9SV is loaded beside it.
+    The GTM container must not also fire G-54F5NE9Y0P, or views double-count.
+    """
+    pages = _pages()
+    extra = [p for p in DIST.rglob("404.html") if p not in pages]
+    pages = pages + extra
+    gtag_src = "googletagmanager.com/gtag/js?id=G-54F5NE9Y0P"
+    gtm_id = "GTM-MFG9R9SV"
+    bad = []
+    for page in pages:
+        html = page.read_text(encoding="utf-8")
+        rel = _rel(page)
+        if html.count(gtag_src) != 1:
+            bad.append(f"{rel}: gtag.js id count={html.count(gtag_src)}")
+            continue
+        head_m = re.search(r"<head\b[^>]*>(.*?)</head>", html, re.S | re.I)
+        body_m = re.search(r"<body\b[^>]*>(.*?)</body>", html, re.S | re.I)
+        if not head_m or not body_m:
+            bad.append(f"{rel}: missing head or body")
+            continue
+        head, body = head_m.group(1), body_m.group(1)
+        if head.count(gtm_id) != 1:
+            bad.append(f"{rel}: GTM id in head count={head.count(gtm_id)}")
+        noscripts = re.findall(r"<noscript\b[^>]*>(.*?)</noscript>", body, re.S | re.I)
+        noscript_hits = sum(chunk.count(gtm_id) for chunk in noscripts)
+        if noscript_hits != 1:
+            bad.append(f"{rel}: GTM id in noscript count={noscript_hits}")
+        body_without_noscript = re.sub(
+            r"<noscript\b[^>]*>.*?</noscript>", " ", body, flags=re.S | re.I
+        )
+        if gtm_id in body_without_noscript:
+            bad.append(f"{rel}: GTM id appears in body outside noscript")
+        if "gtm-init.js" not in head:
+            bad.append(f"{rel}: gtm-init.js missing from head")
+        if "gtag-init.js" not in html:
+            bad.append(f"{rel}: gtag-init.js missing")
+    assert not bad, bad[:15]
+    assert (DIST / "static" / "gtm-init.js").is_file()
+    assert (DIST / "static" / "gtag-init.js").is_file()
