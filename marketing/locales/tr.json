@@ -589,7 +589,7 @@
   "landing.trust.lead": "Modelin belleğine değil, belgelerinize dayanır. Her kontrol istatistiksel bir tahmini değil, gerçek bir kaynağı gösterir.",
   "landing.trust.metric.1.desc": "Ayıklanan her rakamda sayfa ve satır atfı izlenebilir",
   "landing.trust.metric.1.value": "100%",
-  "landing.trust.metric.2.desc": "İzole (air-gapped) veya özel VPC dağıtımlarında harici veri çıkışı yok",
+  "landing.trust.metric.2.desc": "İzole (air-gapped) veya özel VPC dağıtımlarında harici veri çıkışı",
   "landing.trust.metric.2.value": "0 Bytes",
   "landing.trust.metric.3.desc": "Her çapraz belge kontrolünde biçimsel matematiksel kanıt",
   "landing.trust.metric.3.value": "Z3-Verified",
